@@ -1,0 +1,71 @@
+# ============================================================
+# test_data.yaml
+# All test data for SauceDemo automation project.
+# Loaded at runtime via yaml_loader.py
+# ============================================================
+
+# Base URL
+base_url: "https://www.saucedemo.com/"
+
+# ── Valid Login Users ─────────────────────────────────────────
+valid_users:
+  standard_user:
+    username: "standard_user"
+    password: "secret_sauce"
+  performance_glitch_user:
+    username: "performance_glitch_user"
+    password: "secret_sauce"
+  problem_user:
+    username: "problem_user"
+    password: "secret_sauce"
+  error_user:
+    username: "error_user"
+    password: "secret_sauce"
+  visual_user:
+    username: "visual_user"
+    password: "secret_sauce"
+
+# ── Locked Out User ───────────────────────────────────────────
+locked_out_user:
+  username: "locked_out_user"
+  password: "secret_sauce"
+  expected_error: "Epic sadface: Sorry, this user has been locked out."
+
+# ── Invalid Credentials (TC-02) ───────────────────────────────
+invalid_credentials:
+  - username: "invalid_user"
+    password: "wrong_pass"
+    expected_error: "Epic sadface: Username and password do not match any user in this service"
+  - username: ""
+    password: ""
+    expected_error: "Epic sadface: Username is required"
+  - username: "standard_user"
+    password: ""
+    expected_error: "Epic sadface: Password is required"
+
+# ── Checkout Details (TC-08) ──────────────────────────────────
+checkout_info:
+  first_name: "John"
+  last_name:  "Doe"
+  postal_code: "10001"
+
+# ── Sorting Options (TC-09) ───────────────────────────────────
+sort_options:
+  - value: "az"
+    label: "Name (A to Z)"
+  - value: "za"
+    label: "Name (Z to A)"
+  - value: "lohi"
+    label: "Price (low to high)"
+  - value: "hilo"
+    label: "Price (high to low)"
+
+# ── Product Selection Config (TC-05, TC-06, TC-07, TC-08) ─────
+product_selection:
+  total_products: 6
+  products_to_select: 4
+
+# ── Expected Messages ─────────────────────────────────────────
+messages:
+  order_confirmation: "Thank you for your order!"
+  checkout_complete_header: "Thank you for your order!"
